@@ -1,0 +1,35 @@
+[project]
+name = "self-storage-blog-engine"
+version = "1.0.0"
+description = "A Claude Code engine that produces top-0.1% self-storage blog content via multi-agent pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+# This engine relies on the Python standard library for the core utility tools.
+# Optional dependencies enable additional capabilities.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional: deeper article extraction for the web_fetch_clean tool
+extraction = [
+    "trafilatura>=1.8.0",
+    "readability-lxml>=0.8.1",
+]
+# Optional: yaml parsing in tools (the engine itself uses Claude to read yaml)
+yaml = [
+    "PyYAML>=6.0",
+]
+# Optional: dev tooling
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

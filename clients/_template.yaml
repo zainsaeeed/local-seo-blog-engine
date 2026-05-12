@@ -1,0 +1,258 @@
+# clients/_template.yaml
+#
+# Template for a new client onboarding. Run /client-onboard <slug> to be guided
+# through filling this out interactively. Or copy this file to clients/<slug>.yaml
+# and fill manually.
+#
+# Every field that the engine reads is documented here. Missing fields will
+# either block generation (critical) or trigger heuristic fallback (optional).
+
+slug: example-storage-co
+last_updated: 2026-05-10
+
+# Niche pack to load. Must match a folder name under knowledge/niche/.
+# Ships with: self-storage (reference example).
+# Build your own: copy knowledge/niche/_template/ to knowledge/niche/<your-slug>/.
+# See docs/BUILD_A_NICHE_PACK.md.
+niche: self-storage
+
+# ---------------------------------------------------------------------------
+# DOMAIN 1: VOICE FINGERPRINT
+# Critical. Without this, the voice-writer falls back to generic "operator
+# voice" and the article reads like every other LLM-generated piece.
+# ---------------------------------------------------------------------------
+
+voice:
+  speaking_pattern: |
+    The operator is direct, no-nonsense, prefers short sentences, occasionally
+    drops industry jargon ("pre-lien", "auto-pay rolloff") without explaining
+    it because they assume the reader is in the room with them.
+
+  signature_phrases:
+    - "the way I see it"
+    - "what people miss is"
+    - "after [N] years"
+
+  vocabulary_preferences:
+    unit_word: unit         # "unit" vs "space" vs "locker"
+    customer_word: tenant   # "tenant" vs "renter" vs "customer"
+    facility_word: facility # "facility" vs "site" vs "yard"
+
+  tone: professional-direct  # one of: warm-friendly, professional-direct, no-nonsense, conversational
+
+  hot_takes:
+    - "REIT pricing models punish loyal tenants - we don't"
+    - "Climate-controlled is over-marketed for typical household goods"
+
+  taboos:
+    - "Never use 'storage solutions' - reads as marketing speak"
+    - "Never say we are the cheapest; we compete on service"
+
+  example_speech: |
+    Look, the lien process is misunderstood and the new California rules
+    only made it worse for operators who weren't careful. We send the
+    pre-lien email AND certified mail, every time. Belt and suspenders.
+
+# ---------------------------------------------------------------------------
+# DOMAIN 2: BUSINESS DOSSIER
+# Critical for E-E-A-T anchors and schema generation.
+# ---------------------------------------------------------------------------
+
+operator:
+  name: Jane Doe                 # primary author for Article schema
+  job_title: Owner / GM
+  experience_years: 14
+  founding_story: |
+    Started the facility in 2011 after running operations for a regional
+    portfolio for 6 years. Family-owned single site since founding.
+  cssm_certified: true
+  ssa_member: true
+  industry_role: SSA member; state SSA committee member
+  notable_credentials:
+    - CSSM (Certified Self Storage Manager) since 2014
+    - State SSA Committee Member since 2019
+
+facility:
+  legal_name: Example Storage LLC
+  brand_name: Example Storage
+  founded: 2011
+
+  primary_location:
+    street: 1234 Example Drive
+    city: Example City
+    state: GA
+    postal_code: 30605
+    latitude: 33.9519
+    longitude: -83.3576
+
+  additional_locations: []
+
+  unit_sizes: [5x5, 5x10, 10x10, 10x15, 10x20, 10x30]
+  unit_count: 380
+  square_footage: 42000
+
+  climate_spec: 55-85F, humidity not actively controlled
+
+  security_stack:
+    gate_access: keypad-and-app
+    camera_count: 24
+    recording_retention_days: 90
+    individual_unit_alarms: true
+    on_site_management: true
+    perimeter_fencing: true
+
+  hours:
+    office: Mon-Sat 9-6, Sun 10-4
+    gate: 6am-10pm daily
+
+  pms_software: Storable Edge
+  payment_methods: [credit card, ACH, check, money order]
+  insurance_offering: SBOA Tenant Insurance offered; tenant coverage required
+  review_count: 287
+  aggregate_rating: 4.8
+
+  pricing:
+    standard_5x5: 49
+    standard_5x10: 69
+    standard_10x10: 119
+    standard_10x15: 149
+    standard_10x20: 189
+    climate_5x5: 59
+    climate_5x10: 89
+    climate_10x10: 144
+    climate_10x15: 189
+    climate_10x20: 239
+
+  policies:
+    late_fees: $20 after 5 days; $30 after 15 days; capped per state law
+    minimum_rental: 1 month
+    notice_to_vacate: 10 days
+    auto_pay_required: false
+
+# ---------------------------------------------------------------------------
+# DOMAIN 3: PER-LOCATION LOCAL CONTEXT
+# Critical for hyperlocal articles. Add one entry per facility location.
+# ---------------------------------------------------------------------------
+
+locations:
+  - city: Example City
+    state: GA
+    neighborhoods_served:
+      - Five Points
+      - Eastside
+      - Five Forks
+    streets_within_radius:
+      - College Station Rd
+      - Athena Dr
+      - Lexington Rd
+    major_employers_within_radius:
+      - University of [State] (37,000 enrollment)
+      - Caterpillar manufacturing plant (1,200 employees)
+      - Local hospital system (2,800 employees)
+    universities_within_radius:
+      - University of [State] (37,000 enrollment, Aug-May term)
+      - Local technical college (1,800 enrollment)
+    demographic_notes: |
+      40% renters, median age 28, dominant 1-2 bedroom apartments,
+      strong student-renter cohort.
+    climate: Sun Belt - hot/humid summers, mild winters
+    seasonal_demand_pattern: |
+      Peak demand May-August (student move-out). Secondary peak Sept (move-in).
+      Low season Nov-Feb except holiday-storage uptick early Dec.
+    local_competitors:
+      - name: National Brand A
+        archetype: REIT Goliath
+        distance_miles: 1.2
+        unit_pricing_baseline: $129 for 10x10 standard
+        positioning_angle: scale, brand recognition
+        weakness: generic local voice; no operator presence
+      - name: Local Independent A
+        archetype: Local Independent
+        distance_miles: 2.8
+        unit_pricing_baseline: $109 for 10x10 standard
+        positioning_angle: cheap rate
+        weakness: thin website; few reviews; old facility
+
+# ---------------------------------------------------------------------------
+# DOMAIN 4: REVIEW CORPUS (verbatim, sanitized)
+# Critical for customer quote insertion and authentic-language matching.
+# Pull via /client-onboard or `python tools/review_pull.py --place-id <id>`.
+# Sanitize last names, phone numbers, addresses before saving.
+# ---------------------------------------------------------------------------
+
+reviews:
+  - source: Google
+    author: Jane S.
+    date: 2026-04-15
+    rating: 5
+    sentiment: positive
+    text: |
+      Manager went out of her way to help when our move-in truck broke down
+      on the side of the road. She even called the towing company for us.
+    operator_response: |
+      Thanks Jane. We've been there - moving day always finds a way to throw
+      a curveball. Glad we could help.
+    themes: [manager-quality, service-recovery]
+    quotable: true
+
+  - source: Google
+    author: Mark T.
+    date: 2026-03-08
+    rating: 5
+    sentiment: positive
+    text: |
+      Climate-controlled unit kept my wood furniture in great condition for
+      18 months. Saw the temp readings on a humid August day - 78F. Honest
+      spec, not the loose definition some places use.
+    themes: [climate-control, technical-credibility]
+    quotable: true
+
+# ---------------------------------------------------------------------------
+# DOMAIN 5: CONTENT GUARDRAILS AND GOALS
+# ---------------------------------------------------------------------------
+
+content_guardrails:
+  topics_off_limits:
+    - "Insurance comparison" (operator's choice; legal review concern)
+  competitors_not_to_mention_by_name: []
+  legal_review_required_for:
+    - "Lien sale process" (must include disclaimer)
+    - "Tenant rights"
+  must_include_disclaimer_for:
+    - Any article touching state self-storage law
+
+content_goals:
+  primary_target_personas:
+    - student-renter
+    - downsizer
+    - relocating-family
+  primary_business_goals:
+    - drive new reservations
+    - build local search authority
+  monthly_publication_cadence: 4
+  preferred_word_count_band: 1200-2000
+
+# ---------------------------------------------------------------------------
+# DOMAIN 6: WEBSITE / TECHNICAL
+# ---------------------------------------------------------------------------
+
+website:
+  domain: examplestorage.com
+  blog_path: /blog
+  unit_pages_path: /units
+  facility_pages_path: /facility
+  cms: WordPress  # WordPress, custom, Storable Websites, etc.
+  schema_target_locations: [head, structured_data_field]
+
+# ---------------------------------------------------------------------------
+# DOMAIN 7: PUBLISHER ENTITY (for schema)
+# ---------------------------------------------------------------------------
+
+publisher:
+  type: SelfStorage
+  name: Example Storage
+  url: https://examplestorage.com
+  logo: https://examplestorage.com/assets/logo.png
+  same_as:
+    - https://www.facebook.com/examplestorage
+    - https://www.google.com/maps/place/?q=place_id:ChIJ...

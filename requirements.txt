@@ -1,0 +1,16 @@
+# Self-Storage Blog Engine - core requirements
+#
+# The engine uses only stdlib for core operation. All dependencies below are
+# optional and unlock additional capabilities.
+
+# Optional - for richer article extraction in web_fetch_clean.py
+# Uncomment to install:
+# trafilatura>=1.8.0
+# readability-lxml>=0.8.1
+
+# Optional - for yaml parsing if a tool needs it
+# PyYAML>=6.0
+
+# Optional - for dev / testing
+# pytest>=8.0
+# ruff>=0.4.0

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Write(./output/**)",
+      "Write(./benchmarks/**)",
+      "Write(./clients/**)",
+      "Write(./briefs/**)",
+      "Edit(./output/**)",
+      "Edit(./benchmarks/**)",
+      "Edit(./clients/**)",
+      "Edit(./briefs/**)",
+      "Bash(python tools/*.py *)",
+      "Bash(python -m tools.* *)",
+      "Bash(ls *)",
+      "Bash(mkdir -p *)",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "ask": [
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(uv add *)",
+      "Bash(uv pip install *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(curl * | sh)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(wget * | bash)",
+      "Bash(rm -rf /)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Niche-specific phrase blocklist for self-storage.
+# Loaded by tools/ai_heuristic.py via --niche-blocklist.
+# Format: one phrase per line. Comments start with #. Case-insensitive matching.
+
+# Generic self-storage marketing cliches
+whether you're moving, downsizing
+from small businesses to growing families
+peace of mind storage
+your one-stop storage
+storage solutions tailored
+stress-free storage
+premium storage facilities
+top-of-the-line security
+climate-controlled comfort
+storage made easy
+storage made simple
+where convenience meets security
+all your storage needs
+storage made simple and easy
+secure and convenient storage
+clean and convenient storage
